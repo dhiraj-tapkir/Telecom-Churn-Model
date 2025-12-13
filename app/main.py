@@ -55,15 +55,25 @@ def predict():
     total_charges = float(data["TotalCharges"])
 
     # 👉 Use NumPy array instead of DataFrame
-    features = np.array([[
-        gender[0],
-        tenure,
-        Contract[0],
-        paperless_billing,
-        payment_method[0],
-        monthly_charges,
-        total_charges
-    ]])
+    feature_names = [
+    'tenure',
+    'PaperlessBilling',
+    'MonthlyCharges',
+    'TotalCharges',
+    'gender_numerical',
+    'Contract_numerical',
+    'Payment_method_numerical'
+    ]
+
+    features = pd.DataFrame([[
+    tenure,
+    paperless_billing,
+    monthly_charges,
+    total_charges,
+    gender[0],
+    Contract[0],
+    payment_method[0]
+    ]], columns=feature_names)
 
     prediction = model.predict(features)
 
